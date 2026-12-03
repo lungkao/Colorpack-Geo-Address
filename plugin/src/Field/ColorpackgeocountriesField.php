@@ -10,6 +10,7 @@
 
 namespace Colorpack\Plugin\Fields\Colorpackgeo\Field;
 
+use Colorpack\Plugin\Fields\Colorpackgeo\Helper\ColorpackLang;
 use Colorpack\Plugin\Fields\Colorpackgeo\Helper\GeoData;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Field\ListField;
@@ -49,7 +50,7 @@ class ColorpackgeocountriesField extends ListField
     {
         $options = parent::getOptions();
         $data    = new GeoData(JPATH_ROOT . '/' . ColorpackgeoField::DEFAULT_DATA_PATH);
-        $lang    = Factory::getApplication()->getLanguage()->getTag();
+        $lang    = ColorpackLang::active();
         $primary = strtolower(explode('-', $lang)[0]);
         $rows    = [];
 
@@ -87,6 +88,7 @@ class ColorpackgeocountriesField extends ListField
         $app  = Factory::getApplication();
         $lang = $app->getLanguage();
         $lang->load('plg_fields_colorpackgeo', JPATH_ADMINISTRATOR) || $lang->load('plg_fields_colorpackgeo', JPATH_PLUGINS . '/fields/colorpackgeo');
+        ColorpackLang::apply('plg_fields_colorpackgeo', ['administrator', 'plugins/fields/colorpackgeo']);
 
         $wa = $app->getDocument()->getWebAssetManager();
 

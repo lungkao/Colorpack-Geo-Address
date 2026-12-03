@@ -10,6 +10,7 @@
 
 namespace Colorpack\Plugin\Fields\Colorpackgeo\Field;
 
+use Colorpack\Plugin\Fields\Colorpackgeo\Helper\ColorpackLang;
 use Colorpack\Plugin\Fields\Colorpackgeo\Helper\GeoData;
 use Colorpack\Plugin\Fields\Colorpackgeo\Helper\GeoValue;
 use Joomla\CMS\Factory;
@@ -141,7 +142,8 @@ class ColorpackgeoField extends FormField
     /** Settings handed to field.js */
     protected function clientConfig(GeoData $data): array
     {
-        $lang  = Factory::getApplication()->getLanguage()->getTag();
+        $app   = Factory::getApplication();
+        $lang  = $app->isClient('administrator') ? ColorpackLang::active() : $app->getLanguage()->getTag();
         $url   = trim((string) $this->element['data_url']);
         $base  = $url !== '' ? rtrim($url, '/') : rtrim(Uri::root(true), '/') . '/' . trim($this->dataPath(), '/');
         $types = ['province', 'state', 'region', 'district', 'subdistrict', 'city', 'county', 'municipality', 'prefecture',
@@ -227,5 +229,10 @@ class ColorpackgeoField extends FormField
     {
         Factory::getApplication()->getLanguage()->load('plg_fields_colorpackgeo', JPATH_ADMINISTRATOR)
             || Factory::getApplication()->getLanguage()->load('plg_fields_colorpackgeo', JPATH_PLUGINS . '/fields/colorpackgeo');
+
+        // Back end: follow the Colorpack language switch.
+        if (Factory::getApplication()->isClient('administrator')) {
+            ColorpackLang::apply('plg_fields_colorpackgeo', ['administrator', 'plugins/fields/colorpackgeo']);
+        }
     }
 }

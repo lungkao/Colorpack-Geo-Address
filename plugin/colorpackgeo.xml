@@ -6,7 +6,7 @@
 	<copyright>(C) 2026 COLORPACK CREATION CO., LTD. (บริษัท คัลเลอร์แพค ครีเอชั่น จำกัด)</copyright>
 	<license>GNU General Public License version 2 or later; data: see media/plg_fields_colorpackgeo/data/manifest.json</license>
 	<authorUrl>https://colorpack.co.th/</authorUrl>
-	<version>1.1.1</version>
+	<version>1.2.0</version>
 	<description>PLG_FIELDS_COLORPACKGEO_XML_DESCRIPTION</description>
 	<namespace path="src">Colorpack\Plugin\Fields\Colorpackgeo</namespace>
 	<files>
@@ -31,6 +31,14 @@
 	<config>
 		<fields name="params">
 			<fieldset name="basic">
+				<field
+					name="colorpack_lang"
+					type="colorpacklang"
+					addfieldprefix="Colorpack\Plugin\Fields\Colorpackgeo\Field"
+					extension="plg_fields_colorpackgeo"
+					paths="administrator,plugins/fields/colorpackgeo"
+					hiddenLabel="true"
+				/>
 				<field
 					name="countries"
 					type="colorpackgeocountries"
