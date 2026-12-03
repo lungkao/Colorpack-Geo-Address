@@ -47,7 +47,7 @@ Bundled build: about 2.5 MB of JSON in 1,446 files. Cities for the whole world (
 
 ## Install / ติดตั้ง
 
-1. Install `plg_fields_colorpackgeo-1.0.0.zip` in *System → Install → Extensions*. ติดตั้งไฟล์ zip
+1. Install `plg_fields_colorpackgeo-1.0.1.zip` in *System → Install → Extensions*. ติดตั้งไฟล์ zip
 2. Enable *Fields - Colorpack Geo Address*. Set the defaults there (default country TH, 3 levels, …). เปิดใช้ปลั๊กอินและตั้งค่าเริ่มต้น
 3. In *Content → Fields → New*, choose type **Address – Country / Province / District**. Each field can override any setting. สร้างฟิลด์ใหม่แล้วเลือกประเภทนี้ ตั้งค่าแยกรายฟิลด์ได้
 
@@ -58,7 +58,7 @@ Requirements: Joomla 4.4+, 5.x, 6.x; PHP 7.4+. Joomla 3 is not supported.
 
 | Setting | EN | TH |
 |---|---|---|
-| Allowed countries | `TH,LA,KH` or empty for all | จำกัดประเทศ หรือเว้นว่าง = ทุกประเทศ |
+| Allowed countries | Click and type a name, e.g. *Thailand*, *Laos*, *Cambodia*. Stored as `TH,LA,KH`. Empty = all | คลิกแล้วพิมพ์ชื่อประเทศ เช่น *Thailand*, *Laos* ระบบเก็บเป็น `TH,LA,KH` เว้นว่าง = ทุกประเทศ |
 | Number of levels / Required levels | Levels to collect / levels that must be filled (only where that level exists) | จำนวนระดับ / ระดับที่บังคับ (บังคับเฉพาะที่มีจริง) |
 | Free text where no list | Text box for levels without data | ช่องพิมพ์เมื่อไม่มีรายการ |
 | Postcode | In Thailand, typing a postcode fills in the address, and choosing a subdistrict fills in the postcode | พิมพ์รหัสไปรษณีย์แล้วเติมที่อยู่ เลือกตำบลแล้วเติมรหัส |
@@ -71,7 +71,7 @@ Requirements: Joomla 4.4+, 5.x, 6.x; PHP 7.4+. Joomla 3 is not supported.
 ```xml
 <field name="address" type="colorpackgeo"
        addfieldprefix="Colorpack\Plugin\Fields\Colorpackgeo\Field"
-       label="Address" countries="TH" default_country="TH"
+       label="Address" countries="TH,LA,KH" default_country="TH"
        levels="3" min_levels="3" show_postcode="1" show_line="1" required="true" />
 ```
 

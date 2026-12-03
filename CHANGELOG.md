@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.1 — 2026-12-03
+
+**[EN]**
+- "Allowed countries" is now a searchable multi-select. Click the box and type a country name or code, e.g. Thailand, Laos or TH, to add it. Leave it empty to allow every country.
+- "Default country" is now a searchable list as well.
+- The settings descriptions now include examples.
+- Values saved by 1.0.0 (such as "TH,LA") are read automatically.
+
+**[TH]**
+- "ประเทศที่อนุญาต" เปลี่ยนเป็นช่องเลือกหลายประเทศแบบพิมพ์ค้นได้ คลิกแล้วพิมพ์ชื่อประเทศหรือรหัส เช่น Thailand, Laos หรือ TH เพื่อเพิ่ม เว้นว่างไว้ = อนุญาตทุกประเทศ
+- "ประเทศเริ่มต้น" เปลี่ยนเป็นรายการที่พิมพ์ค้นได้เช่นกัน
+- คำอธิบายในหน้าตั้งค่ามีตัวอย่างแล้ว
+- ค่าที่บันทึกไว้จากเวอร์ชัน 1.0.0 (เช่น "TH,LA") ยังอ่านได้ตามเดิม
+
 ## 1.0.0 — 2026-12-03
 
 **[EN]**
