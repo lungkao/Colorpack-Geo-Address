@@ -1,0 +1,22 @@
+/* Colorpack Geo Address — (C) 2026 COLORPACK CREATION CO., LTD. — GPL-2.0-or-later */
+colorpack-geo { display: block; }
+.cpgeo__ui,
+.cpgeo__levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: .75rem 1rem;
+}
+.cpgeo__levels { display: contents; }
+.cpgeo__row { display: flex; flex-direction: column; min-width: 0; }
+.cpgeo__row[hidden] { display: none; }
+.cpgeo__row--wide { grid-column: 1 / -1; }
+.cpgeo__label { margin-bottom: .25rem; font-size: .9em; font-weight: 600; }
+.cpgeo__select, .cpgeo__text, .cpgeo__postcode, .cpgeo__line { width: 100%; max-width: 100%; }
+.cpgeo__summary { opacity: .75; min-height: 1.5em; }
+.cpgeo__pick { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .4rem; font-size: .875em; }
+.cpgeo__pick:empty { display: none; }
+.cpgeo__pick-title { flex-basis: 100%; }
+.cpgeo__chip { white-space: normal; text-align: start; }
+.cpgeo__msg { margin-top: .5rem; }
+.cpgeo__row:has(.cpgeo__pick:not(:empty)) { grid-column: 1 / -1; }
+.cpgeo__row:has(.cpgeo__pick:not(:empty)) .cpgeo__postcode { max-width: 13rem; }

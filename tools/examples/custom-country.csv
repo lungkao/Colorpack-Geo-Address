@@ -1,0 +1,5 @@
+country,level,code,parent,name,local,prefix,postcode,type
+LA,0,LA,,Laos,ສປປລາວ,,,
+LA,1,VT,,Vientiane Capital,ນະຄອນຫຼວງວຽງຈັນ,,,province
+LA,2,VT01,VT,Chanthabuly,ຈັນທະບູລີ,ເມືອງ,,district
+LA,3,VT0101,VT01,Ban Anou,ບ້ານອານຸ,ບ້ານ,01000,village

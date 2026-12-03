@@ -1,0 +1,1 @@
+{"v":"202612030232","meta":{"c":"SH","levels":[{"type":"geographical_entity","en":"Geographical Entity"},{"type":"district","en":"District"}],"pr":"^((?:STHL|ASCN|TDCU)\\s?1ZZ)$"},"items":[{"c":"AC","n":"Ascension"},{"c":"HL","n":"Saint Helena","k":1},{"c":"TA","n":"Tristan da Cunha"}]}

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+	<fields name="fieldparams">
+		<fieldset name="fieldparams">
+			<field
+				name="countries"
+				type="text"
+				label="PLG_FIELDS_COLORPACKGEO_PARAM_COUNTRIES_LABEL"
+				description="PLG_FIELDS_COLORPACKGEO_PARAM_COUNTRIES_DESC"
+				filter="string"
+				hint="PLG_FIELDS_COLORPACKGEO_PARAM_USE_GLOBAL_HINT"
+			/>
+			<field
+				name="default_country"
+				type="text"
+				label="PLG_FIELDS_COLORPACKGEO_PARAM_DEFAULT_COUNTRY_LABEL"
+				description="PLG_FIELDS_COLORPACKGEO_PARAM_DEFAULT_COUNTRY_DESC"
+				filter="string"
+				maxlength="2"
+				hint="PLG_FIELDS_COLORPACKGEO_PARAM_USE_GLOBAL_HINT"
+			/>
+			<field
+				name="lock_country"
+				type="list"
+				label="PLG_FIELDS_COLORPACKGEO_PARAM_LOCK_COUNTRY_LABEL"
+				description="PLG_FIELDS_COLORPACKGEO_PARAM_LOCK_COUNTRY_DESC"
+				validate="options"
+				>
+				<option value="">COM_FIELDS_FIELD_USE_GLOBAL</option>
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+			<field
+				name="levels"
+				type="list"
+				label="PLG_FIELDS_COLORPACKGEO_PARAM_LEVELS_LABEL"
+				description="PLG_FIELDS_COLORPACKGEO_PARAM_LEVELS_DESC"
+				validate="options"
+				>
+				<option value="">COM_FIELDS_FIELD_USE_GLOBAL</option>
+				<option value="1">1</option>
+				<option value="2">2</option>
+				<option value="3">3</option>
+				<option value="4">4</option>
+				<option value="5">5</option>
+				<option value="6">6</option>
+			</field>
+			<field
+				name="min_levels"
+				type="list"
+				label="PLG_FIELDS_COLORPACKGEO_PARAM_MIN_LEVELS_LABEL"
+				description="PLG_FIELDS_COLORPACKGEO_PARAM_MIN_LEVELS_DESC"
+				validate="options"
+				>
+				<option value="">COM_FIELDS_FIELD_USE_GLOBAL</option>
+				<option value="0">PLG_FIELDS_COLORPACKGEO_PARAM_MIN_LEVELS_0</option>
+				<option value="1">1</option>
+				<option value="2">2</option>
+				<option value="3">3</option>
+				<option value="4">4</option>
+				<option value="5">5</option>
+				<option value="6">6</option>
+			</field>
+			<field
+				name="freetext"
+				type="list"
+				label="PLG_FIELDS_COLORPACKGEO_PARAM_FREETEXT_LABEL"
+				description="PLG_FIELDS_COLORPACKGEO_PARAM_FREETEXT_DESC"
+				validate="options"
+				>
+				<option value="">COM_FIELDS_FIELD_USE_GLOBAL</option>
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+			<field
+				name="show_postcode"
+				type="list"
+				label="PLG_FIELDS_COLORPACKGEO_PARAM_SHOW_POSTCODE_LABEL"
+				description="PLG_FIELDS_COLORPACKGEO_PARAM_SHOW_POSTCODE_DESC"
+				validate="options"
+				>
+				<option value="">COM_FIELDS_FIELD_USE_GLOBAL</option>
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+			<field
+				name="postcode_required"
+				type="list"
+				label="PLG_FIELDS_COLORPACKGEO_PARAM_POSTCODE_REQUIRED_LABEL"
+				description="PLG_FIELDS_COLORPACKGEO_PARAM_POSTCODE_REQUIRED_DESC"
+				validate="options"
+				>
+				<option value="">COM_FIELDS_FIELD_USE_GLOBAL</option>
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+			<field
+				name="show_line"
+				type="list"
+				label="PLG_FIELDS_COLORPACKGEO_PARAM_SHOW_LINE_LABEL"
+				description="PLG_FIELDS_COLORPACKGEO_PARAM_SHOW_LINE_DESC"
+				validate="options"
+				>
+				<option value="">COM_FIELDS_FIELD_USE_GLOBAL</option>
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+			<field
+				name="show_flags"
+				type="list"
+				label="PLG_FIELDS_COLORPACKGEO_PARAM_SHOW_FLAGS_LABEL"
+				description="PLG_FIELDS_COLORPACKGEO_PARAM_SHOW_FLAGS_DESC"
+				validate="options"
+				>
+				<option value="">COM_FIELDS_FIELD_USE_GLOBAL</option>
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+			<field
+				name="name_mode"
+				type="list"
+				label="PLG_FIELDS_COLORPACKGEO_PARAM_NAME_MODE_LABEL"
+				description="PLG_FIELDS_COLORPACKGEO_PARAM_NAME_MODE_DESC"
+				validate="options"
+				>
+				<option value="">COM_FIELDS_FIELD_USE_GLOBAL</option>
+				<option value="auto">PLG_FIELDS_COLORPACKGEO_PARAM_NAME_MODE_AUTO</option>
+				<option value="local">PLG_FIELDS_COLORPACKGEO_PARAM_NAME_MODE_LOCAL</option>
+				<option value="international">PLG_FIELDS_COLORPACKGEO_PARAM_NAME_MODE_INTERNATIONAL</option>
+			</field>
+			<field
+				name="display_country"
+				type="list"
+				label="PLG_FIELDS_COLORPACKGEO_PARAM_DISPLAY_COUNTRY_LABEL"
+				description="PLG_FIELDS_COLORPACKGEO_PARAM_DISPLAY_COUNTRY_DESC"
+				validate="options"
+				>
+				<option value="">COM_FIELDS_FIELD_USE_GLOBAL</option>
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+			<field
+				name="display_layout"
+				type="list"
+				label="PLG_FIELDS_COLORPACKGEO_PARAM_DISPLAY_LAYOUT_LABEL"
+				description="PLG_FIELDS_COLORPACKGEO_PARAM_DISPLAY_LAYOUT_DESC"
+				validate="options"
+				>
+				<option value="">COM_FIELDS_FIELD_USE_GLOBAL</option>
+				<option value="inline">PLG_FIELDS_COLORPACKGEO_PARAM_DISPLAY_LAYOUT_INLINE</option>
+				<option value="lines">PLG_FIELDS_COLORPACKGEO_PARAM_DISPLAY_LAYOUT_LINES</option>
+			</field>
+			<field
+				name="strict"
+				type="list"
+				label="PLG_FIELDS_COLORPACKGEO_PARAM_STRICT_LABEL"
+				description="PLG_FIELDS_COLORPACKGEO_PARAM_STRICT_DESC"
+				validate="options"
+				>
+				<option value="">COM_FIELDS_FIELD_USE_GLOBAL</option>
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+			<field
+				name="data_path"
+				type="text"
+				label="PLG_FIELDS_COLORPACKGEO_PARAM_DATA_PATH_LABEL"
+				description="PLG_FIELDS_COLORPACKGEO_PARAM_DATA_PATH_DESC"
+				filter="string"
+				hint="PLG_FIELDS_COLORPACKGEO_PARAM_USE_GLOBAL_HINT"
+			/>
+			<field
+				name="data_url"
+				type="url"
+				label="PLG_FIELDS_COLORPACKGEO_PARAM_DATA_URL_LABEL"
+				description="PLG_FIELDS_COLORPACKGEO_PARAM_DATA_URL_DESC"
+				filter="url"
+				validate="url"
+				hint="PLG_FIELDS_COLORPACKGEO_PARAM_USE_GLOBAL_HINT"
+			/>
+		</fieldset>
+	</fields>
+</form>

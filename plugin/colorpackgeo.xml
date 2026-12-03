@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="fields" method="upgrade">
+	<name>plg_fields_colorpackgeo</name>
+	<author>COLORPACK CREATION CO., LTD.</author>
+	<creationDate>2026-12</creationDate>
+	<copyright>(C) 2026 COLORPACK CREATION CO., LTD. (บริษัท คัลเลอร์แพค ครีเอชั่น จำกัด)</copyright>
+	<license>GNU General Public License version 2 or later; data: see media/plg_fields_colorpackgeo/data/manifest.json</license>
+	<authorUrl>https://colorpack.co.th/</authorUrl>
+	<version>1.0.0</version>
+	<description>PLG_FIELDS_COLORPACKGEO_XML_DESCRIPTION</description>
+	<namespace path="src">Colorpack\Plugin\Fields\Colorpackgeo</namespace>
+	<files>
+		<folder plugin="colorpackgeo">services</folder>
+		<folder>layouts</folder>
+		<folder>params</folder>
+		<folder>src</folder>
+		<folder>tmpl</folder>
+		<folder>language</folder>
+	</files>
+	<media folder="media" destination="plg_fields_colorpackgeo">
+		<folder>css</folder>
+		<folder>js</folder>
+		<folder>data</folder>
+	</media>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/plg_fields_colorpackgeo.ini</language>
+		<language tag="en-GB">en-GB/plg_fields_colorpackgeo.sys.ini</language>
+		<language tag="th-TH">th-TH/plg_fields_colorpackgeo.ini</language>
+		<language tag="th-TH">th-TH/plg_fields_colorpackgeo.sys.ini</language>
+	</languages>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field
+					name="countries"
+					type="text"
+					label="PLG_FIELDS_COLORPACKGEO_PARAM_COUNTRIES_LABEL"
+					description="PLG_FIELDS_COLORPACKGEO_PARAM_COUNTRIES_DESC"
+					filter="string"
+				/>
+				<field
+					name="default_country"
+					type="text"
+					label="PLG_FIELDS_COLORPACKGEO_PARAM_DEFAULT_COUNTRY_LABEL"
+					description="PLG_FIELDS_COLORPACKGEO_PARAM_DEFAULT_COUNTRY_DESC"
+					filter="string"
+					maxlength="2"
+					default="TH"
+				/>
+				<field
+					name="lock_country"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_FIELDS_COLORPACKGEO_PARAM_LOCK_COUNTRY_LABEL"
+					description="PLG_FIELDS_COLORPACKGEO_PARAM_LOCK_COUNTRY_DESC"
+					default="0"
+					filter="integer"
+					>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="levels"
+					type="list"
+					label="PLG_FIELDS_COLORPACKGEO_PARAM_LEVELS_LABEL"
+					description="PLG_FIELDS_COLORPACKGEO_PARAM_LEVELS_DESC"
+					default="3"
+					validate="options"
+					>
+					<option value="1">1</option>
+					<option value="2">2</option>
+					<option value="3">3</option>
+					<option value="4">4</option>
+					<option value="5">5</option>
+					<option value="6">6</option>
+				</field>
+				<field
+					name="min_levels"
+					type="list"
+					label="PLG_FIELDS_COLORPACKGEO_PARAM_MIN_LEVELS_LABEL"
+					description="PLG_FIELDS_COLORPACKGEO_PARAM_MIN_LEVELS_DESC"
+					default="0"
+					validate="options"
+					>
+					<option value="0">PLG_FIELDS_COLORPACKGEO_PARAM_MIN_LEVELS_0</option>
+					<option value="1">1</option>
+					<option value="2">2</option>
+					<option value="3">3</option>
+					<option value="4">4</option>
+					<option value="5">5</option>
+					<option value="6">6</option>
+				</field>
+				<field
+					name="freetext"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_FIELDS_COLORPACKGEO_PARAM_FREETEXT_LABEL"
+					description="PLG_FIELDS_COLORPACKGEO_PARAM_FREETEXT_DESC"
+					default="1"
+					filter="integer"
+					>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="show_postcode"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_FIELDS_COLORPACKGEO_PARAM_SHOW_POSTCODE_LABEL"
+					description="PLG_FIELDS_COLORPACKGEO_PARAM_SHOW_POSTCODE_DESC"
+					default="1"
+					filter="integer"
+					>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="postcode_required"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_FIELDS_COLORPACKGEO_PARAM_POSTCODE_REQUIRED_LABEL"
+					description="PLG_FIELDS_COLORPACKGEO_PARAM_POSTCODE_REQUIRED_DESC"
+					default="0"
+					filter="integer"
+					showon="show_postcode:1"
+					>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="show_line"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_FIELDS_COLORPACKGEO_PARAM_SHOW_LINE_LABEL"
+					description="PLG_FIELDS_COLORPACKGEO_PARAM_SHOW_LINE_DESC"
+					default="0"
+					filter="integer"
+					>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="show_flags"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_FIELDS_COLORPACKGEO_PARAM_SHOW_FLAGS_LABEL"
+					description="PLG_FIELDS_COLORPACKGEO_PARAM_SHOW_FLAGS_DESC"
+					default="1"
+					filter="integer"
+					>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="name_mode"
+					type="list"
+					label="PLG_FIELDS_COLORPACKGEO_PARAM_NAME_MODE_LABEL"
+					description="PLG_FIELDS_COLORPACKGEO_PARAM_NAME_MODE_DESC"
+					default="auto"
+					validate="options"
+					>
+					<option value="auto">PLG_FIELDS_COLORPACKGEO_PARAM_NAME_MODE_AUTO</option>
+					<option value="local">PLG_FIELDS_COLORPACKGEO_PARAM_NAME_MODE_LOCAL</option>
+					<option value="international">PLG_FIELDS_COLORPACKGEO_PARAM_NAME_MODE_INTERNATIONAL</option>
+				</field>
+				<field
+					name="display_country"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_FIELDS_COLORPACKGEO_PARAM_DISPLAY_COUNTRY_LABEL"
+					description="PLG_FIELDS_COLORPACKGEO_PARAM_DISPLAY_COUNTRY_DESC"
+					default="1"
+					filter="integer"
+					>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="display_layout"
+					type="list"
+					label="PLG_FIELDS_COLORPACKGEO_PARAM_DISPLAY_LAYOUT_LABEL"
+					description="PLG_FIELDS_COLORPACKGEO_PARAM_DISPLAY_LAYOUT_DESC"
+					default="inline"
+					validate="options"
+					>
+					<option value="inline">PLG_FIELDS_COLORPACKGEO_PARAM_DISPLAY_LAYOUT_INLINE</option>
+					<option value="lines">PLG_FIELDS_COLORPACKGEO_PARAM_DISPLAY_LAYOUT_LINES</option>
+				</field>
+			</fieldset>
+			<fieldset name="advanced">
+				<field
+					name="strict"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_FIELDS_COLORPACKGEO_PARAM_STRICT_LABEL"
+					description="PLG_FIELDS_COLORPACKGEO_PARAM_STRICT_DESC"
+					default="1"
+					filter="integer"
+					>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="data_path"
+					type="text"
+					label="PLG_FIELDS_COLORPACKGEO_PARAM_DATA_PATH_LABEL"
+					description="PLG_FIELDS_COLORPACKGEO_PARAM_DATA_PATH_DESC"
+					filter="string"
+					default="media/plg_fields_colorpackgeo/data"
+				/>
+				<field
+					name="data_url"
+					type="url"
+					label="PLG_FIELDS_COLORPACKGEO_PARAM_DATA_URL_LABEL"
+					description="PLG_FIELDS_COLORPACKGEO_PARAM_DATA_URL_DESC"
+					filter="url"
+					validate="url"
+				/>
+			</fieldset>
+		</fields>
+	</config>
+</extension>
