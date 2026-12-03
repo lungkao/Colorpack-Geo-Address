@@ -23,6 +23,17 @@
 				<option value="">COM_FIELDS_FIELD_USE_GLOBAL</option>
 			</field>
 			<field
+				name="input_style"
+				type="list"
+				label="PLG_FIELDS_COLORPACKGEO_PARAM_INPUT_STYLE_LABEL"
+				description="PLG_FIELDS_COLORPACKGEO_PARAM_INPUT_STYLE_DESC"
+				validate="options"
+				>
+				<option value="">COM_FIELDS_FIELD_USE_GLOBAL</option>
+				<option value="suggest">PLG_FIELDS_COLORPACKGEO_PARAM_INPUT_STYLE_SUGGEST</option>
+				<option value="select">PLG_FIELDS_COLORPACKGEO_PARAM_INPUT_STYLE_SELECT</option>
+			</field>
+			<field
 				name="lock_country"
 				type="list"
 				label="PLG_FIELDS_COLORPACKGEO_PARAM_LOCK_COUNTRY_LABEL"

@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.0 — 2026-12-03
+
+**[EN]**
+- Autosuggest input, now the default. Type part of a name in any language, or a code, and pick from the suggestions. Examples: "เชียง" suggests Chiang Rai and Chiang Mai, "mueang" finds เมืองเชียงใหม่, "ลาว" finds Laos, and "osa" finds Ōsaka.
+- Keyboard and screen-reader support follows the WAI-ARIA combobox pattern: ↑ ↓ Enter Esc Tab. Pressing Enter inside the list never submits the form.
+- New setting "Input style": Autosuggest or Drop-down list (the old behaviour).
+- Country names in 36 languages from Unicode CLDR, including Thai, Lao, Khmer, Burmese and Vietnamese. A Thai site now lists ลาว, กัมพูชา, ญี่ปุ่น and so on, and "Allowed countries" can be searched by Thai name.
+- tools/build-data.php: new --cldr provider, included in --download.
+
+**[TH]**
+- ช่องเลือกแบบแนะนำอัตโนมัติ (ตั้งเป็นค่าเริ่มต้น) พิมพ์บางส่วนของชื่อในภาษาใดก็ได้ หรือพิมพ์รหัส แล้วเลือกจากรายการที่แนะนำ ตัวอย่าง: "เชียง" ได้เชียงราย เชียงใหม่ / "mueang" ได้เมืองเชียงใหม่ / "ลาว" ได้ลาว / "osa" ได้ Ōsaka
+- รองรับแป้นพิมพ์และโปรแกรมอ่านหน้าจอตามแบบ WAI-ARIA combobox: ↑ ↓ Enter Esc Tab และกด Enter ในรายการจะไม่ส่งฟอร์ม
+- ตั้งค่าใหม่ "รูปแบบช่องเลือก": แนะนำอัตโนมัติ หรือดรอปดาวน์ (แบบเดิม)
+- ชื่อประเทศ 36 ภาษาจาก Unicode CLDR รวมไทย ลาว เขมร พม่า เวียดนาม เว็บภาษาไทยจะแสดง ลาว กัมพูชา ญี่ปุ่น ฯลฯ และค้น "ประเทศที่อนุญาต" ด้วยชื่อภาษาไทยได้
+- tools/build-data.php: เพิ่มแหล่งข้อมูล --cldr (ดาวน์โหลดให้พร้อมกับ --download)
+
 ## 1.0.1 — 2026-12-03
 
 **[EN]**

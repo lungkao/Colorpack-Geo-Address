@@ -152,7 +152,7 @@ class ColorpackgeoField extends FormField
             $i18n['type_' . $t] = Text::_('PLG_FIELDS_COLORPACKGEO_TYPE_' . strtoupper($t));
         }
 
-        foreach (['country', 'choose', 'line', 'line_hint', 'postcode', 'postcode_pick', 'postcode_none', 'level', 'legacy', 'load_error', 'type_here'] as $k) {
+        foreach (['country', 'choose', 'line', 'line_hint', 'postcode', 'postcode_pick', 'postcode_none', 'level', 'legacy', 'load_error', 'type_here', 'search', 'no_match', 'more', 'show_all'] as $k) {
             $i18n[$k] = Text::_('PLG_FIELDS_COLORPACKGEO_UI_' . strtoupper($k));
         }
 
@@ -169,6 +169,7 @@ class ColorpackgeoField extends FormField
             'postcode'       => $this->bool('show_postcode', true),
             'line'           => $this->bool('show_line', false),
             'flags'          => $this->bool('show_flags', true),
+            'ui'             => (string) $this->element['input_style'] === 'select' ? 'select' : 'suggest',
             'nameMode'       => (string) ($this->element['name_mode'] ?: 'auto'),
             'required'       => (bool) $this->required,
             'disabled'       => (bool) ($this->disabled || $this->readonly),

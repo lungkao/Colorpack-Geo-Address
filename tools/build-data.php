@@ -35,11 +35,21 @@ ini_set('memory_limit', '-1');
 const CSC_RAW   = 'https://raw.githubusercontent.com/dr5hn/countries-states-cities-database/master/json/';
 const CSC_CITY  = 'https://github.com/dr5hn/countries-states-cities-database/releases/latest/download/json-cities.json.gz';
 const TH_RAW    = 'https://raw.githubusercontent.com/kongvut/thai-province-data/master/api/latest/';
+const CLDR_RAW  = 'https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-localenames-full/main/';
+
+/* CLDR locale => language key used in the data (matches Joomla language tags: exact tag first, then primary subtag). */
+const CLDR_LOCALES = [
+    'th' => 'th', 'lo' => 'lo', 'km' => 'km', 'my' => 'my', 'vi' => 'vi', 'ms' => 'ms', 'id' => 'id', 'fil' => 'fil',
+    'zh-Hans' => 'zh-CN', 'zh-Hant' => 'zh-TW', 'ja' => 'ja', 'ko' => 'ko', 'hi' => 'hi', 'bn' => 'bn',
+    'ar' => 'ar', 'fa' => 'fa', 'he' => 'he', 'tr' => 'tr', 'ru' => 'ru', 'uk' => 'uk', 'pl' => 'pl', 'cs' => 'cs',
+    'de' => 'de', 'nl' => 'nl', 'fr' => 'fr', 'es' => 'es', 'it' => 'it', 'pt' => 'pt', 'pt-PT' => 'pt-PT',
+    'sv' => 'sv', 'da' => 'da', 'fi' => 'fi', 'nb' => 'nb', 'el' => 'el', 'hu' => 'hu', 'ro' => 'ro',
+];
 
 /* Countries whose addresses are written largest-unit-first when using local script. */
 const BIG_FIRST = ['CN', 'JP', 'KR', 'KP', 'TW', 'HK', 'MO', 'HU'];
 
-$opt = getopt('', ['csc:', 'th:', 'csv:', 'out:', 'with-cities', 'download', 'cache:', 'no-translations', 'only:', 'help']);
+$opt = getopt('', ['csc:', 'th:', 'cldr:', 'csv:', 'out:', 'with-cities', 'download', 'cache:', 'no-translations', 'only:', 'help']);
 
 if (isset($opt['help']) || (!isset($opt['out']))) {
     fwrite(STDERR, <<<TXT
@@ -50,6 +60,7 @@ Colorpack Geo Address data builder
   --cache=DIR           download cache (default: ./.cache)
   --csc=DIR             folder with countries.json + states.json [+ cities.json]
   --th=DIR              folder with province.json, district.json, sub_district.json
+  --cldr=DIR            folder with CLDR territories files ({locale}.json) — country names in 36 languages
   --csv=FILE            extra/override data (repeatable). Columns:
                         country,level,code,parent,name,local,prefix,postcode,type
                         (level 0 row = country itself: code=ISO2, name, local)
@@ -70,7 +81,8 @@ $csvFiles     = isset($opt['csv']) ? (array) $opt['csv'] : [];
 if (isset($opt['download'])) {
     $opt['csc'] ??= $cache . '/csc';
     $opt['th']  ??= $cache . '/th';
-    download($opt['csc'], $opt['th'], $withCities);
+    $opt['cldr'] ??= $cache . '/cldr';
+    download($opt['csc'], $opt['th'], $withCities, $opt['cldr']);
 }
 
 /** @var array<string,array> $countries  cc => meta */
@@ -98,6 +110,17 @@ if (!empty($opt['th'])) {
         'url'         => 'https://github.com/kongvut/thai-province-data',
         'license'     => 'MIT',
         'attribution' => 'Thai Province Data © Kongvut Sangkla — MIT License',
+    ];
+}
+
+if (!empty($opt['cldr']) && $translations) {
+    providerCldr($opt['cldr'], $countries);
+    $sources[] = [
+        'id'          => 'cldr',
+        'name'        => 'Unicode CLDR (country names)',
+        'url'         => 'https://github.com/unicode-org/cldr-json',
+        'license'     => 'Unicode-3.0',
+        'attribution' => 'Country names from Unicode CLDR — Unicode License v3',
     ];
 }
 
@@ -326,6 +349,45 @@ function providerThailand(string $dir, array &$countries, array &$trees): void
     $countries['TH'] ??= ['c' => 'TH', 'n' => 'Thailand', 'l' => 'ประเทศไทย', 'e' => '🇹🇭', 'pr' => '^(\d{5})$', 'pf' => '#####'];
 
     fwrite(STDERR, sprintf("th: %d provinces, %d districts, %d subdistricts\n", count($prov), count($dist), count($sub)));
+}
+
+/** Country names in many languages from Unicode CLDR (overrides the CSC translations). */
+function providerCldr(string $dir, array &$countries): void
+{
+    $n = 0;
+
+    foreach (CLDR_LOCALES as $locale => $key) {
+        $file = $dir . '/' . $locale . '.json';
+
+        if (!is_file($file)) {
+            continue;
+        }
+
+        $json  = readJson($file);
+        $names = (array) (reset($json['main'])['localeDisplayNames']['territories'] ?? []);
+
+        foreach ($countries as $cc => &$c) {
+            $name = trim((string) ($names[$cc] ?? ''));
+
+            if ($name !== '' && $name !== $c['n']) {
+                $c['t'][$key] = $name;
+            } elseif ($name === $c['n']) {
+                unset($c['t'][$key]);
+            }
+        }
+
+        unset($c);
+        $n++;
+    }
+
+    foreach ($countries as &$c) {
+        if (!empty($c['t'])) {
+            ksort($c['t']);
+        }
+    }
+
+    unset($c);
+    fwrite(STDERR, "cldr: $n languages\n");
 }
 
 function providerCsv(string $file, array &$countries, array &$trees): void
@@ -570,10 +632,11 @@ function writeOutput(string $out, array $countries, array $trees, array $sources
 /* Helpers                                                               */
 /* ===================================================================== */
 
-function download(string $cscDir, string $thDir, bool $withCities): void
+function download(string $cscDir, string $thDir, bool $withCities, string $cldrDir): void
 {
     @mkdir($cscDir, 0755, true);
     @mkdir($thDir, 0755, true);
+    @mkdir($cldrDir, 0755, true);
 
     $jobs = [
         CSC_RAW . 'countries.json'   => $cscDir . '/countries.json',
@@ -582,6 +645,10 @@ function download(string $cscDir, string $thDir, bool $withCities): void
         TH_RAW . 'district.json'     => $thDir . '/district.json',
         TH_RAW . 'sub_district.json' => $thDir . '/sub_district.json',
     ];
+
+    foreach (array_keys(CLDR_LOCALES) as $locale) {
+        $jobs[CLDR_RAW . $locale . '/territories.json'] = $cldrDir . '/' . $locale . '.json';
+    }
 
     if ($withCities) {
         $jobs[CSC_CITY] = $cscDir . '/cities.json.gz';

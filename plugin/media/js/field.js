@@ -66,6 +66,168 @@
     }
   };
 
+
+  /* ---------- autosuggest combobox ---------- */
+
+  const fold = (s) => String(s || '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().trim();
+  let sgId = 0;
+
+  /**
+   * Accessible combobox (WAI-ARIA 1.2 pattern) that behaves like a <select>:
+   * .value is the chosen code, it fires "change", it has .id / .disabled / .required.
+   * Type part of any name (local, international, translated) or the code to filter.
+   */
+  class Suggest extends EventTarget {
+    constructor({ id, placeholder = '', disabled = false, required = false, limit = 100, i18n = {} }) {
+      super();
+      this.items = [];
+      this.matches = [];
+      this.active = -1;
+      this.current = '';
+      this.limit = limit;
+      this.i18n = i18n;
+      this.listId = `${id}_list`;
+      this.wrap = el('div', { class: 'cpgeo-sg' });
+      this.input = el('input', {
+        type: 'text', id, class: 'form-control cpgeo-sg__input', role: 'combobox',
+        'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': this.listId,
+        autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
+        placeholder, disabled, required,
+      });
+      this.toggle = el('button', {
+        type: 'button', class: 'cpgeo-sg__toggle', tabindex: '-1', disabled,
+        'aria-label': i18n.show_all || 'Show all', text: '▾',
+      });
+      this.list = el('ul', { class: 'cpgeo-sg__list', role: 'listbox', id: this.listId, hidden: true });
+      this.wrap.append(this.input, this.toggle, this.list);
+
+      this.input.addEventListener('input', () => this.open(this.input.value));
+      this.input.addEventListener('focus', () => this.input.select());
+      this.input.addEventListener('click', () => this.list.hidden && this.open(''));
+      this.input.addEventListener('keydown', (e) => this.key(e));
+      this.input.addEventListener('blur', () => setTimeout(() => this.commitTyped(), 150));
+      this.toggle.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        if (this.list.hidden) { this.input.focus(); this.open(''); } else this.close();
+      });
+      this.list.addEventListener('mousedown', (e) => e.preventDefault()); // keep focus in the input
+      this.list.addEventListener('click', (e) => {
+        const li = e.target.closest('[data-i]');
+        if (li) this.pick(this.matches[Number(li.dataset.i)]);
+      });
+    }
+
+    get id() { return this.input.id; }
+
+    get value() { return this.current; }
+
+    set value(v) {
+      this.current = v ? String(v) : '';
+      const it = this.items.find((x) => x.value === this.current);
+      this.input.value = it ? it.label : '';
+    }
+
+    set disabled(b) { this.input.disabled = b; this.toggle.disabled = b; }
+
+    setItems(items) {
+      const keep = this.current;
+      this.items = items.map((it) => ({ ...it, key: fold([it.label, ...(it.search || [])].join(' | ')), lab: fold(it.label) }));
+      this.value = keep;
+    }
+
+    filter(q) {
+      const f = fold(q);
+      if (!f) return this.items;
+      const scored = [];
+      for (const it of this.items) {
+        let rank = -1;
+        if (it.lab.startsWith(f)) rank = 0;
+        else if (it.key.split(/[\s|/(),.-]+/).some((w) => w.startsWith(f))) rank = 1;
+        else if (it.key.includes(f)) rank = 2;
+        if (rank >= 0) scored.push([rank, it]);
+      }
+      return scored.sort((a, b) => a[0] - b[0]).map((x) => x[1]); // stable: keeps alphabetical order per rank
+    }
+
+    open(q) {
+      this.matches = this.filter(q);
+      this.active = this.matches.length && fold(q) ? 0 : this.matches.findIndex((m) => m.value === this.current);
+      this.render();
+    }
+
+    render() {
+      const shown = this.matches.slice(0, this.limit);
+      this.list.replaceChildren();
+      if (!shown.length) {
+        this.list.append(el('li', { class: 'cpgeo-sg__empty', text: this.i18n.no_match || '—' }));
+      }
+      shown.forEach((m, i) => {
+        this.list.append(el('li', {
+          id: `${this.listId}_${i}`, role: 'option', 'data-i': i,
+          class: `cpgeo-sg__opt${i === this.active ? ' is-active' : ''}${m.value === this.current ? ' is-selected' : ''}`,
+          'aria-selected': m.value === this.current ? 'true' : 'false', text: m.label,
+        }));
+      });
+      if (this.matches.length > shown.length) {
+        this.list.append(el('li', { class: 'cpgeo-sg__more', text: (this.i18n.more || '+%d').replace('%d', this.matches.length - shown.length) }));
+      }
+      this.list.hidden = false;
+      this.input.setAttribute('aria-expanded', 'true');
+      this.input.setAttribute('aria-activedescendant', this.active >= 0 && this.active < shown.length ? `${this.listId}_${this.active}` : '');
+      const act = this.list.querySelector('.is-active');
+      if (act) act.scrollIntoView({ block: 'nearest' });
+    }
+
+    close() {
+      this.list.hidden = true;
+      this.input.setAttribute('aria-expanded', 'false');
+      this.input.removeAttribute('aria-activedescendant');
+    }
+
+    key(e) {
+      const max = Math.min(this.matches.length, this.limit) - 1;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (this.list.hidden) { this.open(''); return; }
+        this.active = e.key === 'ArrowDown' ? Math.min(max, this.active + 1) : Math.max(0, this.active - 1);
+        this.render();
+      } else if (e.key === 'Enter') {
+        if (!this.list.hidden) {
+          e.preventDefault(); // never submit the form from inside the list
+          if (this.active >= 0 && this.matches[this.active]) this.pick(this.matches[this.active]);
+        }
+      } else if (e.key === 'Escape') {
+        if (!this.list.hidden) { e.preventDefault(); this.close(); this.value = this.current; }
+      } else if (e.key === 'Tab' && !this.list.hidden && fold(this.input.value) && this.matches.length === 1) {
+        this.pick(this.matches[0]);
+      }
+    }
+
+    pick(item) {
+      this.close();
+      const changed = item.value !== this.current;
+      this.value = item.value;
+      if (changed) this.dispatchEvent(new Event('change'));
+    }
+
+    /** on blur: accept an exact (or single) match, clear on empty text, otherwise restore */
+    commitTyped() {
+      if (document.activeElement === this.input) return;
+      this.close();
+      const f = fold(this.input.value);
+      const cur = this.items.find((x) => x.value === this.current);
+      if (cur && f === cur.lab) return;
+      if (!f) {
+        if (this.current) { this.current = ''; this.dispatchEvent(new Event('change')); }
+        return;
+      }
+      const m = this.filter(this.input.value);
+      const exact = m.find((x) => x.lab === f || fold(x.value) === f);
+      if (exact || m.length === 1) this.pick(exact || m[0]);
+      else this.value = this.current;
+    }
+  }
+
   let uid = 0;
 
   class ColorpackGeo extends HTMLElement {
@@ -151,16 +313,42 @@
       return (this.i18n.level || 'Level %d').replace('%d', i + 1);
     }
 
+    /* ---------- controls ---------- */
+
+    /** autosuggest box (default) or a plain <select> when ui === 'select' */
+    makeChoice(id, attrs = {}) {
+      if (this.cfg.ui === 'select') {
+        return el('select', { class: 'form-select cpgeo__select', id, disabled: !!this.cfg.disabled, ...attrs });
+      }
+      return new Suggest({
+        id, disabled: !!this.cfg.disabled, required: !!attrs.required,
+        placeholder: this.i18n.search || '', i18n: this.i18n,
+      });
+    }
+
+    /** items: [{value, label, search[]}] already sorted */
+    setChoices(ctrl, items) {
+      if (ctrl instanceof Suggest) {
+        ctrl.setItems(items);
+        return;
+      }
+      const keep = ctrl.value;
+      ctrl.replaceChildren(el('option', { value: '', text: this.i18n.choose || '–' }),
+        ...items.map((it) => el('option', { value: it.value, text: it.label })));
+      ctrl.value = keep;
+    }
+
+    searchKeys(item) {
+      return [item.n, item.l, item.c, ...Object.values(item.t || {})].filter(Boolean);
+    }
+
     /* ---------- building ---------- */
 
     build() {
       const dis = !!this.cfg.disabled;
       this.ui = el('div', { class: 'cpgeo__ui' });
 
-      this.countrySel = el('select', {
-        class: 'form-select cpgeo__select', id: `${this.uid}_country`, disabled: dis,
-        required: !!this.cfg.required, 'aria-required': this.cfg.required ? 'true' : false,
-      });
+      this.countrySel = this.makeChoice(`${this.uid}_country`, { required: !!this.cfg.required });
       this.fillCountries();
       this.countrySel.addEventListener('change', () => this.setCountry(this.countrySel.value, false).then(() => this.write()));
 
@@ -204,22 +392,20 @@
     }
 
     fillCountries() {
-      const sel = this.countrySel;
-      const keep = sel.value;
       const items = [...this.countries.values()]
-        .map((c) => ({ c, label: this.nameOf(c, c.c) }))
-        .sort((a, b) => this.collator.compare(a.label, b.label));
-      sel.replaceChildren(el('option', { value: '', text: this.i18n.choose || '–' }));
-      items.forEach(({ c, label }) => {
-        const flag = this.cfg.flags && c.e ? `${c.e} ` : '';
-        sel.append(el('option', { value: c.c, text: flag + label + (c.legacy ? ` ${this.i18n.legacy || ''}` : '') }));
-      });
-      sel.value = keep;
+        .map((c) => ({ c, name: this.nameOf(c, c.c) }))
+        .sort((a, b) => this.collator.compare(a.name, b.name))
+        .map(({ c, name }) => ({
+          value: c.c,
+          label: (this.cfg.flags && c.e ? `${c.e} ` : '') + name + (c.legacy ? ` ${this.i18n.legacy || ''}` : ''),
+          search: this.searchKeys(c),
+        }));
+      this.setChoices(this.countrySel, items);
     }
 
     row(label, control, hidden = false) {
       const wrap = el('div', { class: 'cpgeo__row', hidden });
-      wrap.append(el('label', { class: 'form-label cpgeo__label', for: control.id, text: label }), control);
+      wrap.append(el('label', { class: 'form-label cpgeo__label', for: control.id, text: label }), control.wrap || control);
       return wrap;
     }
 
@@ -267,22 +453,19 @@
 
       const cc = this.meta.c;
       const map = new Map(items.map((it) => [String(it.c), it]));
-      const sel = el('select', {
-        class: 'form-select cpgeo__select', id: `${this.uid}_l${i}`, disabled: !!this.cfg.disabled,
-        'data-level': i, required: this.cfg.required && i < this.cfg.minLevels,
-      });
-      sel.append(el('option', { value: '', text: this.i18n.choose || '–' }));
-      items
-        .map((it) => ({ it, label: this.nameOf(it, cc) }))
-        .sort((a, b) => this.collator.compare(a.label, b.label))
-        .forEach(({ it, label }) => sel.append(el('option', { value: it.c, text: label })));
+      const sel = this.makeChoice(`${this.uid}_l${i}`, { required: this.cfg.required && i < this.cfg.minLevels });
+      const choices = items
+        .map((it) => ({ it, name: this.nameOf(it, cc) }))
+        .sort((a, b) => this.collator.compare(a.name, b.name))
+        .map(({ it, name }) => ({ value: String(it.c), label: name, search: this.searchKeys(it) }));
 
       if (want && want.c && !map.has(String(want.c))) {
         // stored code no longer in the data: keep it visible, do not lose it silently
         const legacy = { c: want.c, n: want.n, l: want.l, x: want.x, legacy: 1 };
         map.set(String(want.c), legacy);
-        sel.append(el('option', { value: want.c, text: `${this.nameOf(legacy, cc)} ${this.i18n.legacy || ''}` }));
+        choices.push({ value: String(want.c), label: `${this.nameOf(legacy, cc)} ${this.i18n.legacy || ''}`, search: this.searchKeys(legacy) });
       }
+      this.setChoices(sel, choices);
 
       const wrap = this.row(this.levelLabel(i), sel);
       this.levelsBox.append(wrap);

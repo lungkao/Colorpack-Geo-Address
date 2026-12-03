@@ -51,7 +51,7 @@ class ColorpackgeocountriesField extends ListField
 
         foreach ($data->countries() as $cc => $c) {
             $t    = (array) ($c['t'] ?? []);
-            $name = $t[$lang] ?? $t[$primary] ?? (($primary === 'th' && $cc === 'TH') ? ($c['l'] ?? $c['n']) : $c['n']);
+            $name = $t[$lang] ?? $t[$primary] ?? $c['n'];
 
             if ($name !== $c['n']) {
                 $name .= ' / ' . $c['n'];

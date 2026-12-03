@@ -6,7 +6,7 @@
 	<copyright>(C) 2026 COLORPACK CREATION CO., LTD. (บริษัท คัลเลอร์แพค ครีเอชั่น จำกัด)</copyright>
 	<license>GNU General Public License version 2 or later; data: see media/plg_fields_colorpackgeo/data/manifest.json</license>
 	<authorUrl>https://colorpack.co.th/</authorUrl>
-	<version>1.0.1</version>
+	<version>1.1.0</version>
 	<description>PLG_FIELDS_COLORPACKGEO_XML_DESCRIPTION</description>
 	<namespace path="src">Colorpack\Plugin\Fields\Colorpackgeo</namespace>
 	<files>
@@ -51,6 +51,17 @@
 					default="TH"
 					>
 					<option value="">PLG_FIELDS_COLORPACKGEO_PARAM_DEFAULT_COUNTRY_NONE</option>
+				</field>
+				<field
+					name="input_style"
+					type="list"
+					label="PLG_FIELDS_COLORPACKGEO_PARAM_INPUT_STYLE_LABEL"
+					description="PLG_FIELDS_COLORPACKGEO_PARAM_INPUT_STYLE_DESC"
+					default="suggest"
+					validate="options"
+					>
+					<option value="suggest">PLG_FIELDS_COLORPACKGEO_PARAM_INPUT_STYLE_SUGGEST</option>
+					<option value="select">PLG_FIELDS_COLORPACKGEO_PARAM_INPUT_STYLE_SELECT</option>
 				</field>
 				<field
 					name="lock_country"

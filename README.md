@@ -37,6 +37,7 @@
 | Source | Covers | License |
 |---|---|---|
 | [dr5hn/countries-states-cities-database](https://github.com/dr5hn/countries-states-cities-database) | 250 countries, ~5,300 states/provinces (multi-level, e.g. France region → department), 19 name translations, postcode regex | ODbL-1.0 |
+| [Unicode CLDR](https://github.com/unicode-org/cldr-json) | Country names in 36 languages (Thai, Lao, Khmer, …) | Unicode-3.0 |
 | [kongvut/thai-province-data](https://github.com/kongvut/thai-province-data) | Thailand: 77 provinces, 928 districts, 7,436 subdistricts with postcodes | MIT |
 
 Bundled build: about 2.5 MB of JSON in 1,446 files. Cities for the whole world (~150k) are an optional build (`--with-cities`).
@@ -47,7 +48,7 @@ Bundled build: about 2.5 MB of JSON in 1,446 files. Cities for the whole world (
 
 ## Install / ติดตั้ง
 
-1. Install `plg_fields_colorpackgeo-1.0.1.zip` in *System → Install → Extensions*. ติดตั้งไฟล์ zip
+1. Install `plg_fields_colorpackgeo-1.1.0.zip` in *System → Install → Extensions*. ติดตั้งไฟล์ zip
 2. Enable *Fields - Colorpack Geo Address*. Set the defaults there (default country TH, 3 levels, …). เปิดใช้ปลั๊กอินและตั้งค่าเริ่มต้น
 3. In *Content → Fields → New*, choose type **Address – Country / Province / District**. Each field can override any setting. สร้างฟิลด์ใหม่แล้วเลือกประเภทนี้ ตั้งค่าแยกรายฟิลด์ได้
 
@@ -63,6 +64,7 @@ Requirements: Joomla 4.4+, 5.x, 6.x; PHP 7.4+. Joomla 3 is not supported.
 | Free text where no list | Text box for levels without data | ช่องพิมพ์เมื่อไม่มีรายการ |
 | Postcode | In Thailand, typing a postcode fills in the address, and choosing a subdistrict fills in the postcode | พิมพ์รหัสไปรษณีย์แล้วเติมที่อยู่ เลือกตำบลแล้วเติมรหัส |
 | Names | Auto: Thai names on a th-TH site, translated or English names otherwise | อัตโนมัติ: เว็บภาษาไทยใช้ชื่อไทย นอกนั้นใช้ชื่อแปลหรือภาษาอังกฤษ |
+| Input style | **Autosuggest** (default): type any part of a name in any language, or a code. Drop-down: classic select | **แนะนำอัตโนมัติ** (ค่าเริ่มต้น): พิมพ์บางส่วนของชื่อภาษาใดก็ได้หรือรหัส / ดรอปดาวน์: แบบเดิม |
 | Strict validation | Server checks the codes against the data | ตรวจรหัสกับข้อมูลบนเซิร์ฟเวอร์ |
 | Data folder / Data URL | Custom data set or CDN | ใช้ชุดข้อมูลเองหรือ CDN |
 
