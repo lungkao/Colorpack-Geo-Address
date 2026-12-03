@@ -630,4 +630,106 @@
   }
 
   customElements.define('colorpack-geo', ColorpackGeo);
+
+  /* ---------- country picker for settings (single or multiple, autosuggest) ---------- */
+
+  /**
+   * <colorpack-geo-countries data-i18n='{…}'><select [multiple] name=…>…</select></colorpack-geo-countries>
+   * The native <select> stays in the form (hidden) and is what gets submitted,
+   * so the setting still works if this script does not run.
+   */
+  class ColorpackGeoCountries extends HTMLElement {
+    connectedCallback() {
+      if (this.started) return;
+      this.started = true;
+      const i18n = JSON.parse(this.dataset.i18n || '{}');
+      this.i18n = i18n;
+      this.select = this.querySelector('select');
+      if (!this.select) return;
+      this.multiple = this.select.multiple;
+
+      const opts = [...this.select.options];
+      this.all = opts.filter((o) => o.value !== '').map((o) => ({
+        value: o.value, label: o.textContent.trim(), search: [o.dataset.s || '', o.value],
+      }));
+      this.emptyText = (opts.find((o) => o.value === '') || {}).textContent || '';
+
+      this.sg = new Suggest({
+        id: `${this.select.id || 'cpgeo-cs'}_sg`, i18n, disabled: this.select.disabled,
+        placeholder: this.multiple ? (i18n.placeholder || '') : (this.emptyText.trim() || i18n.search || ''),
+      });
+      this.chips = el('ul', { class: 'cpgeo-cs__chips', 'aria-live': 'polite' });
+      this.ui = el('div', { class: 'cpgeo-cs' }, this.multiple ? this.chips : null, this.sg.wrap);
+      this.select.hidden = true;
+      this.select.setAttribute('aria-hidden', 'true');
+      this.select.tabIndex = -1;
+      this.append(this.ui);
+
+      // let the label of the original field focus the search box
+      const label = this.select.id && document.querySelector(`label[for="${CSS.escape(this.select.id)}"]`);
+      if (label) label.htmlFor = this.sg.id;
+
+      this.sg.addEventListener('change', () => this.onPick());
+      if (this.multiple) {
+        this.sg.input.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !this.sg.input.value) {
+            const last = [...this.select.selectedOptions].pop();
+            if (last) this.remove(last.value);
+          }
+        });
+      }
+      this.refresh();
+    }
+
+    selected() {
+      return [...this.select.selectedOptions].map((o) => o.value).filter(Boolean);
+    }
+
+    refresh() {
+      const sel = this.selected();
+      if (this.multiple) {
+        this.sg.setItems(this.all.filter((it) => !sel.includes(it.value)));
+        this.sg.value = '';
+        this.chips.replaceChildren(...sel.map((v) => {
+          const it = this.all.find((x) => x.value === v) || { value: v, label: v };
+          const x = el('button', {
+            type: 'button', class: 'cpgeo-cs__x', 'aria-label': `${this.i18n.remove || '×'} ${it.label}`, text: '×',
+            disabled: this.select.disabled,
+          });
+          x.addEventListener('click', () => this.remove(v));
+          return el('li', { class: 'cpgeo-cs__chip' }, el('span', { text: it.label }), x);
+        }));
+        this.sg.input.placeholder = sel.length ? (this.i18n.add || '') : (this.i18n.placeholder || '');
+      } else {
+        this.sg.setItems(this.all);
+        this.sg.value = sel[0] || '';
+      }
+    }
+
+    onPick() {
+      const v = this.sg.value;
+      if (this.multiple) {
+        if (!v) return;
+        const o = [...this.select.options].find((x) => x.value === v);
+        if (o) o.selected = true;
+      } else {
+        this.select.value = v;
+      }
+      this.changed();
+    }
+
+    remove(v) {
+      const o = [...this.select.options].find((x) => x.value === v);
+      if (o) o.selected = false;
+      this.changed();
+      this.sg.input.focus();
+    }
+
+    changed() {
+      this.refresh();
+      this.select.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  }
+
+  customElements.define('colorpack-geo-countries', ColorpackGeoCountries);
 })();

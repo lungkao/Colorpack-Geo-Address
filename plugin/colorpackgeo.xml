@@ -6,7 +6,7 @@
 	<copyright>(C) 2026 COLORPACK CREATION CO., LTD. (บริษัท คัลเลอร์แพค ครีเอชั่น จำกัด)</copyright>
 	<license>GNU General Public License version 2 or later; data: see media/plg_fields_colorpackgeo/data/manifest.json</license>
 	<authorUrl>https://colorpack.co.th/</authorUrl>
-	<version>1.1.0</version>
+	<version>1.1.1</version>
 	<description>PLG_FIELDS_COLORPACKGEO_XML_DESCRIPTION</description>
 	<namespace path="src">Colorpack\Plugin\Fields\Colorpackgeo</namespace>
 	<files>
@@ -38,7 +38,6 @@
 					label="PLG_FIELDS_COLORPACKGEO_PARAM_COUNTRIES_LABEL"
 					description="PLG_FIELDS_COLORPACKGEO_PARAM_COUNTRIES_DESC"
 					multiple="true"
-					layout="joomla.form.field.list-fancy-select"
 					hint="PLG_FIELDS_COLORPACKGEO_PARAM_COUNTRIES_HINT"
 				/>
 				<field
@@ -47,7 +46,6 @@
 					addfieldprefix="Colorpack\Plugin\Fields\Colorpackgeo\Field"
 					label="PLG_FIELDS_COLORPACKGEO_PARAM_DEFAULT_COUNTRY_LABEL"
 					description="PLG_FIELDS_COLORPACKGEO_PARAM_DEFAULT_COUNTRY_DESC"
-					layout="joomla.form.field.list-fancy-select"
 					default="TH"
 					>
 					<option value="">PLG_FIELDS_COLORPACKGEO_PARAM_DEFAULT_COUNTRY_NONE</option>

@@ -43,3 +43,17 @@ colorpack-geo { display: block; }
   background: var(--bs-primary, #2a69b8); color: var(--bs-white, #fff);
 }
 .cpgeo-sg__empty, .cpgeo-sg__more { padding: .4rem .75rem; opacity: .65; font-size: .875em; }
+
+/* settings: country picker with chips */
+colorpack-geo-countries { display: block; max-width: 40rem; }
+.cpgeo-cs__chips { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .4rem; padding: 0; list-style: none; }
+.cpgeo-cs__chips:empty { display: none; }
+.cpgeo-cs__chip {
+  display: inline-flex; align-items: center; gap: .25rem; padding: .15rem .25rem .15rem .6rem;
+  border-radius: 999px; background: var(--bs-secondary-bg, #e9ecef); color: var(--bs-body-color, inherit); font-size: .9em;
+}
+.cpgeo-cs__x {
+  border: 0; background: transparent; color: inherit; width: 1.5rem; height: 1.5rem; line-height: 1;
+  border-radius: 50%; cursor: pointer; font-size: 1.1em; opacity: .65;
+}
+.cpgeo-cs__x:hover, .cpgeo-cs__x:focus-visible { opacity: 1; background: rgba(0,0,0,.08); }

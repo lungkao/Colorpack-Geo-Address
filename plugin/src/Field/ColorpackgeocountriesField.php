@@ -14,6 +14,7 @@ use Colorpack\Plugin\Fields\Colorpackgeo\Helper\GeoData;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Field\ListField;
 use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -30,6 +31,9 @@ class ColorpackgeocountriesField extends ListField
 {
     /** @var string */
     protected $type = 'Colorpackgeocountries';
+
+    /** @var array<string,string> ISO code => extra search words (all known names) */
+    protected $searchWords = [];
 
     public function setup(\SimpleXMLElement $element, $value, $group = null)
     {
@@ -57,7 +61,8 @@ class ColorpackgeocountriesField extends ListField
                 $name .= ' / ' . $c['n'];
             }
 
-            $rows[$cc] = trim(($c['e'] ?? '') . ' ' . $name) . ' (' . $cc . ')';
+            $rows[$cc]              = trim(($c['e'] ?? '') . ' ' . $name) . ' (' . $cc . ')';
+            $this->searchWords[$cc] = implode(' ', array_unique(array_filter(array_merge([$c['n'], $c['l'] ?? ''], array_values($t)))));
         }
 
         if (class_exists(\Collator::class)) {
@@ -71,5 +76,54 @@ class ColorpackgeocountriesField extends ListField
         }
 
         return $options;
+    }
+
+    /**
+     * Autosuggest picker (chips for multiple). The real <select> is kept inside and is what
+     * the form submits, so it still works without JavaScript.
+     */
+    protected function getInput()
+    {
+        $app  = Factory::getApplication();
+        $lang = $app->getLanguage();
+        $lang->load('plg_fields_colorpackgeo', JPATH_ADMINISTRATOR) || $lang->load('plg_fields_colorpackgeo', JPATH_PLUGINS . '/fields/colorpackgeo');
+
+        $wa = $app->getDocument()->getWebAssetManager();
+
+        if (!$wa->assetExists('script', 'plg_fields_colorpackgeo.field')) {
+            $wa->registerScript('plg_fields_colorpackgeo.field', 'plg_fields_colorpackgeo/field.js', ['version' => 'auto'], ['defer' => true]);
+            $wa->registerStyle('plg_fields_colorpackgeo.field', 'plg_fields_colorpackgeo/field.css', ['version' => 'auto']);
+        }
+
+        $wa->useScript('plg_fields_colorpackgeo.field')->useStyle('plg_fields_colorpackgeo.field');
+
+        $esc      = static function ($s) {
+            return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
+        };
+        $selected = array_map('strval', \is_array($this->value) ? $this->value : [(string) $this->value]);
+        $html     = '';
+
+        foreach ($this->getOptions() as $o) {
+            $v     = (string) $o->value;
+            $html .= '<option value="' . $esc($v) . '"'
+                . (\in_array($v, $selected, true) && ($v !== '' || !$this->multiple) ? ' selected' : '')
+                . (isset($this->searchWords[$v]) ? ' data-s="' . $esc($this->searchWords[$v]) . '"' : '')
+                . '>' . $esc(Text::_((string) $o->text)) . '</option>';
+        }
+
+        $i18n = [
+            'placeholder' => Text::_((string) ($this->hint ?: 'PLG_FIELDS_COLORPACKGEO_PARAM_COUNTRIES_HINT')),
+            'add'         => Text::_('PLG_FIELDS_COLORPACKGEO_UI_ADD_COUNTRY'),
+            'remove'      => Text::_('PLG_FIELDS_COLORPACKGEO_UI_REMOVE'),
+            'search'      => Text::_('PLG_FIELDS_COLORPACKGEO_UI_SEARCH'),
+            'no_match'    => Text::_('PLG_FIELDS_COLORPACKGEO_UI_NO_MATCH'),
+            'more'        => Text::_('PLG_FIELDS_COLORPACKGEO_UI_MORE'),
+            'show_all'    => Text::_('PLG_FIELDS_COLORPACKGEO_UI_SHOW_ALL'),
+        ];
+
+        return '<colorpack-geo-countries data-i18n="' . $esc(json_encode($i18n, JSON_UNESCAPED_UNICODE)) . '">'
+            . '<select class="form-select" id="' . $esc($this->id) . '" name="' . $esc($this->name) . '"'
+            . ($this->multiple ? ' multiple size="8"' : '') . ($this->disabled ? ' disabled' : '') . '>'
+            . $html . '</select></colorpack-geo-countries>';
     }
 }

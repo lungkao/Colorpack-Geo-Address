@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.1 — 2026-12-03
+
+**[EN]**
+- "Allowed countries" in the plugin and field settings now uses the same autosuggest as the address field. Type a country in Thai, English, any of 36 languages, or as a code (e.g. ไทย, Laos, กัมพู, burma, VN) and pick it. Chosen countries appear as chips that you remove with ×, or with Backspace while the box is empty. Countries already chosen are left out of the suggestions.
+- "Default country" is an autosuggest box as well.
+- The settings still save the standard <select> inside the box, so they also work without JavaScript, and values from older versions are kept.
+
+**[TH]**
+- "ประเทศที่อนุญาต" ในหน้าตั้งค่าปลั๊กอินและตั้งค่าฟิลด์ ใช้ช่องแนะนำอัตโนมัติแบบเดียวกับฟิลด์ที่อยู่แล้ว พิมพ์ชื่อประเทศภาษาไทย อังกฤษ หรือภาษาอื่นใน 36 ภาษา หรือพิมพ์รหัส (เช่น ไทย, Laos, กัมพู, burma, VN) แล้วเลือก ประเทศที่เลือกแสดงเป็นป้าย กด × เพื่อลบ หรือกด Backspace ตอนช่องว่าง ประเทศที่เลือกแล้วจะไม่ขึ้นในรายการแนะนำซ้ำ
+- "ประเทศเริ่มต้น" เป็นช่องแนะนำอัตโนมัติเช่นกัน
+- ค่ายังบันทึกผ่าน <select> มาตรฐานที่อยู่ในช่อง จึงใช้ได้แม้ไม่มี JavaScript และค่าจากเวอร์ชันก่อนยังใช้ได้ตามเดิม
+
 ## 1.1.0 — 2026-12-03
 
 **[EN]**

@@ -9,7 +9,6 @@
 				label="PLG_FIELDS_COLORPACKGEO_PARAM_COUNTRIES_LABEL"
 				description="PLG_FIELDS_COLORPACKGEO_PARAM_COUNTRIES_DESC"
 				multiple="true"
-				layout="joomla.form.field.list-fancy-select"
 				hint="PLG_FIELDS_COLORPACKGEO_PARAM_USE_GLOBAL_HINT"
 			/>
 			<field
@@ -18,7 +17,6 @@
 				addfieldprefix="Colorpack\Plugin\Fields\Colorpackgeo\Field"
 				label="PLG_FIELDS_COLORPACKGEO_PARAM_DEFAULT_COUNTRY_LABEL"
 				description="PLG_FIELDS_COLORPACKGEO_PARAM_DEFAULT_COUNTRY_DESC"
-				layout="joomla.form.field.list-fancy-select"
 				>
 				<option value="">COM_FIELDS_FIELD_USE_GLOBAL</option>
 			</field>
